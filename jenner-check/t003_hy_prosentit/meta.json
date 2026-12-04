@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_hy_prosentit",
+  "source_file": "Skriptit/datat_sisaan2022_HY.sas",
+  "source_blob_sha": "0073b2e72d3d785850c4caf78dc5958f9f32cc55",
+  "source_commit": "0e3d488b9c121a3ab9c18b6bf82a6f5d3736616e",
+  "notes": "Distinct PERSONID_EXT count over the YPA work-percentage table; infile replaced by inline datalines with invented rows, libname redirected"
+}

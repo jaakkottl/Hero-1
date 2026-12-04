@@ -1,0 +1,194 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          libname hhero '.';
+NOTE: Library HHERO assigned path=..
+5
+6          data hhero.keva_Flexim_2017;
+7          	 infile datalines dlm=';' dsd missover;
+8          	 input
+9          Nimi		:$50.
+10         Numero		:$5.
+11         Osasto		:$50.
+12         Jaos		:$50.
+13         Kustp		:$3.
+14         Toimisto		:$50.
+15         Vp		:$2.
+16         Pvm		:$10.
+17         Tunnus		:$1.
+18         Tyoaika		:$10.
+19         Saldo		:$10.
+20         Ylityo		:$10.
+21         Huomautus		:$5.
+22         Leimaukset1		:$10.
+23         Leimaukset2		:$10.
+24         Leimaukset3		:$10.
+25         Leimaukset4		:$10.
+26         Leimaukset5		:$10.
+27         Leimaukset6		:$10.
+28         Leimaukset7		:$10.
+29         Leimaukset8		:$10.
+30         Leimaukset9		:$10.
+31         Leimaukset10		:$10.
+32         Leimaukset11		:$10.
+33         Leimaukset12		:$10.
+34         Leimaukset13		:$10.
+35         Leimaukset14		:$10.
+36         Leimaukset15		:$10.
+37         Leimaukset16		:$10.
+38         Leimaukset17		:$10.
+39         Leimaukset18		:$10.
+40         Leimaukset19		:$10.
+41         Leimaukset20		:$10.
+42         Leimaukset21		:$10.
+43         Leimaukset22		:$10.
+44         Leimaukset23		:$10.
+45         Leimaukset24		:$10.
+46         Leimaukset25		:$10.
+47         Leimaukset26		:$10.
+48         Leimaukset27		:$10.
+49         Leimaukset28		:$10.
+50         Leimaukset29		:$10.
+51         Leimaukset30		:$10.
+52         Leimaukset31		:$10.
+53         Leimaukset32		:$10.
+54         Leimaukset33		:$10.
+55         Leimaukset34		:$10.
+56         Leimaukset35		:$10.
+57         ;
+58         datalines;
+63         ;
+64         run;
+NOTE: DATA HHERO.KEVA_FLEXIM_2017
+
+NOTE: Processing inline DATALINES (4 lines)
+
+NOTE: The data set HHERO.KEVA_FLEXIM_2017 has 4 observations and 48 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+65
+66         data hhero.keva_Flexim_vk1_2019;
+67         	 infile datalines dlm=';' dsd missover;
+68         	 input
+69         Nimi		:$50.
+70         Numero		:$5.
+71         Osasto		:$50.
+72         Jaos		:$50.
+73         Kustp		:$3.
+74         Toimisto		:$50.
+75         Vp		:$2.
+76         Pvm		:$10.
+77         Tunnus		:$1.
+78         Tyoaika		:$10.
+79         Saldo		:$10.
+80         Ylityo		:$10.
+81         Huomautus		:$5.
+82         Leimaukset1		:$10.
+83         Leimaukset2		:$10.
+84         ;
+85         datalines;
+88         ;
+89         run;
+NOTE: DATA HHERO.KEVA_FLEXIM_VK1_2019
+
+NOTE: Processing inline DATALINES (2 lines)
+
+NOTE: The data set HHERO.KEVA_FLEXIM_VK1_2019 has 2 observations and 15 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+90
+91         data keva_Flexim(drop=tyoaika_tunnit tyoaika_minuutit Leimaukset32 Leimaukset33 Leimaukset34 Leimaukset35);
+92         set hhero.keva_Flexim_2017(in=d17) hhero.keva_Flexim_vk1_2019(in=d19);
+93
+94         attrib aineisto length=$10 label='mistä excelistä yhdistetty';
+95         if d17=1 then aineisto='F 2017';
+96         if d19=1 then aineisto='F 2019';
+97
+98         tyoaika_tunnit=scan(tyoaika, 1, ':')*1;
+99         tyoaika_minuutit=scan(tyoaika, -1, ':')*0.016667;
+100
+101        attrib TV_pituusT length=8 label='Työvuoron pituus tunteina'; if tyoaika ne '' then do; TV_pituusT=tyoaika_tunnit+tyoaika_minuutit; end;
+102        TV_pituusT=round(TV_pituusT, 0.01);
+103
+104        *Pvm muotoa 01.01.2017;
+105        vuosi = substr(Pvm, 7,4);
+106        kk = substr(Pvm,4,2);
+107        pva = substr(Pvm, 1, 2);
+108
+109        Pvm_mm_yy=CATT(kk, "/", vuosi);
+110
+111        		AHETKI_PVM=mdy((kk*1),(pva*1),(vuosi*1));
+112        			format AHETKI_PVM ddmmyy10.;
+113
+114        run;
+NOTE: DATA WORK.KEVA_FLEXIM
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      111:19   111:26   111:34
+
+NOTE: There were 4 observations read from the data set HHERO.KEVA_FLEXIM_2017.
+NOTE: There were 2 observations read from the data set HHERO.KEVA_FLEXIM_VK1_2019.
+NOTE: The data set WORK.KEVA_FLEXIM has 6 observations and 51 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+115
+116        proc sort data=keva_Flexim out=keva_Flexim_1 NODUPKEY;
+117        		by Nimi Numero Osasto Jaos Kustp Toimisto Vp Pvm Tunnus Tyoaika Saldo Ylityo Huomautus Leimaukset1 Leimaukset2 aineisto TV_pituusT;
+118        	run;
+NOTE: PROC SORT data=WORK.KEVA_FLEXIM
+
+NOTE: There were 6 observations read from the data set WORK.KEVA_FLEXIM.
+NOTE: 1 observations with duplicate key values were deleted.
+NOTE: The data set WORK.KEVA_FLEXIM_1 has 5 observations and 51 variables.
+NOTE: PROC SORT statement used.
+119        data hhero.keva_Flexim(drop=kk pva);
+120        set keva_Flexim_1;
+121        run;
+NOTE: DATA HHERO.KEVA_FLEXIM
+
+
+NOTE: There were 5 observations read from the data set WORK.KEVA_FLEXIM_1.
+NOTE: The data set HHERO.KEVA_FLEXIM has 5 observations and 49 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+122
+123        proc contents data=hhero.keva_Flexim varnum; run;
+NOTE: PROC CONTENTS data=HHERO.KEVA_FLEXIM
+
+124        proc freq data=hhero.keva_Flexim;
+125        tables aineisto Pvm_mm_yy;
+126        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+127        	proc sql;
+128        	  CREATE TABLE keva_Flexim_numero AS
+129        	  select vuosi, count(distinct Numero) as Numeroid_N
+130        	  from hhero.keva_Flexim
+131        	  group by vuosi
+132        	  order by vuosi;
+133        	quit;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.KEVA_FLEXIM_NUMERO created, with 2 rows and 2 columns.
+NOTE: PROC SQL statement used.
+134        	proc print data=keva_Flexim_numero noobs;
+135        	run;
+NOTE: PROC PRINT data=WORK.KEVA_FLEXIM_NUMERO
+
+
+NOTE: There were 2 observations read from the data set WORK.KEVA_FLEXIM_NUMERO.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+136        proc means data=hhero.keva_Flexim maxdec=1 min p25 mean median mode p75 max std;
+137        title 'keva_Flexim 2017, 2019';
+138        class tunnus;
+139        var TV_pituusT;
+140        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.

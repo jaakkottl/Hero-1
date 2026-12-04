@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_keva_nepton",
+  "source_file": "Skriptit/datat_sisaan2022_KEVA.sas",
+  "source_blob_sha": "b44c412d6fbb34ae8ff4516f5822afa9907358f6",
+  "source_commit": "0e3d488b9c121a3ab9c18b6bf82a6f5d3736616e",
+  "notes": "Nepton time-clock import and date parsing, NODUPKEY sort, distinct-count SQL, PROC MEANS; infile replaced by inline datalines with invented rows, libname pointed at the working directory, ODS RTF and exploratory steps omitted"
+}

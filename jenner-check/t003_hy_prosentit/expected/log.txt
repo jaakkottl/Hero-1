@@ -1,0 +1,50 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          libname hheroHY '.';
+NOTE: Library HHEROHY assigned path=..
+5
+6          data hheroHY.YPA_prosentit_2019_2022a;
+7          	 infile datalines dlm=';' dsd missover;
+8          	 input
+9          Email	:$60.
+10         PERSONID_EXT	:$10.
+11         HloNro	:$10.
+12         Henkilonumero	:$50.
+13         Ts_alkupvm	:$20.
+14         Ts_loppupvm	:$20.
+15         HoitoPros_alkupvm	:$20.
+16         HoitoPros_loppupvm	:$20.
+17         HoitoPros	:$10.
+18         ;
+19         datalines;
+24         ;
+25         run;
+NOTE: DATA HHEROHY.YPA_PROSENTIT_2019_2022A
+
+NOTE: Processing inline DATALINES (4 lines)
+
+NOTE: The data set HHEROHY.YPA_PROSENTIT_2019_2022A has 4 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+26
+27         	proc sql;
+28         	  CREATE TABLE PERSONID_EXT_by_YPA AS
+29         	  select count(distinct PERSONID_EXT) as PERSONID_EXT_N
+30         	  from hheroHY.YPA_prosentit_2019_2022a
+31         	quit;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.PERSONID_EXT_BY_YPA created, with 1 rows and 1 columns.
+NOTE: PROC SQL statement used.
+32         	proc print data=PERSONID_EXT_by_YPA noobs;
+33         	run;
+NOTE: PROC PRINT data=WORK.PERSONID_EXT_BY_YPA
+
+
+NOTE: There were 1 observations read from the data set WORK.PERSONID_EXT_BY_YPA.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

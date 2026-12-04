@@ -1,0 +1,94 @@
+                                                   The Jenner System                18:39 Friday, December 4, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        HHERO.KEVA_NEPTON      Observations          7
+                          Member Type          DATA                   Variables             15
+                          Engine               PARQUET                Indexes               0
+                          Created              12/04/2026 18:39:36    Deleted Observations  0
+                          Last Modified        12/04/2026 18:39:36    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+                                       Filename           ././keva_nepton.parquet
+                                       Release Created    1.5.135
+                                       Host Created       LINUX
+                                       Inode Number       14913029
+                                       Access Permission  rw-r--r--
+                                       File Size (bytes)  12113
+
+
+                                              Variables in Creation Order
+
+                     #    Variable           Type    Len    Format       Label
+
+                     1    numero             Char      5
+                     2    nimi               Char     50
+                     3    Tapahtumatyyppi    Char     50
+                     4    Kirjauspaiva       Char     10
+                     5    TV_AHETKI          Char     20
+                     6    TV_LHETKI          Char     20
+                     7    Tyoaika            Char     10
+                     8    aineisto           Char     10                 mistä excelistä yhdistetty
+                     9    TV_pituusT         Num       8
+                    10    Avuosi             Char     20
+                    11    AHETKI_mm_yy       Char    200
+                    12    AHETKI_PVM         Num       8    DDMMYY10.
+                    13    TV_AKLO_TOT        Num       8    TIME8.
+                    14    LHETKI_PVM         Num       8    DDMMYY10.
+                    15    TV_LKLO_TOT        Num       8    TIME8.
+
+                                                   The Jenner System                18:39 Friday, December 4, 2026     2
+
+                                                   The FREQ Procedure
+
+                                              mistä excelistä yhdistetty
+
+                                                                  Cumulative    Cumulative
+                             aineisto    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                             N 2019             4       57.14             4        57.14
+                             N 2021             3       42.86             7       100.00
+                                                   The Jenner System                18:39 Friday, December 4, 2026     3
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                           AHETKI_mm_yy    Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                           2/2019                 4       57.14             4        57.14
+                           1/2021                 3       42.86             7       100.00
+                                                   The Jenner System                18:39 Friday, December 4, 2026     4
+
+                                                             numero_
+                                                   Avuosi       N
+
+                                                    2019        2
+                                                    2021        2
+
+                                                      keva_Nepton                   18:39 Friday, December 4, 2026     5
+
+                                                  The MEANS Procedure
+
+                                            Analysis Variable : TV_pituusT
+
+                                                          N
+    Tapahtumatyyppi                                     Obs       Minimum     25th Pctl          Mean        Median
+    ---------------------------------------------------------------------------------------------------------------
+    Etätyö                                                3           0.0           0.0           2.8           4.0
+
+    Työ                                                   4           3.5           3.8           5.9           6.0
+    ---------------------------------------------------------------------------------------------------------------
+
+              Tapahtumatyyppi                                        75th Pctl       Maximum       Std Dev
+              --------------------------------------------------------------------------------------------
+              Etätyö                                                       4.5           4.5           2.5
+
+              Työ                                                          8.0           8.0           2.5
+              --------------------------------------------------------------------------------------------
+

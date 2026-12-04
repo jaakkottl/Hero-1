@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-04T18:39:37.845200Z",
+  "_captured_run_id": "r_6f1c79a295714a0ca9b1a48afc786771",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set HHERO.KEVA_FLEXIM_2017 has 4 observations and 48 variables.",
+    "NOTE: The data set HHERO.KEVA_FLEXIM_VK1_2019 has 2 observations and 15 variables.",
+    "NOTE: The data set WORK.KEVA_FLEXIM has 6 observations and 51 variables.",
+    "NOTE: The data set WORK.KEVA_FLEXIM_1 has 5 observations and 51 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

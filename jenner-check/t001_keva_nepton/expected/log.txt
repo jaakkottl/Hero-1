@@ -1,0 +1,172 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          libname hhero '.';
+NOTE: Library HHERO assigned path=..
+5
+6          data hhero.keva_Nepton_2019;
+7          	 infile datalines dlm=';' dsd missover;
+8          	 input
+9          numero	:$5.
+10         nimi	:$50.
+11         Tapahtumatyyppi	:$50.
+12         Kirjauspaiva	:$10.
+13         TV_AHETKI	:$20.
+14         TV_LHETKI	:$20.
+15         Tyoaika	:$10.
+16         ;
+17         datalines;
+23         ;
+24         run;
+NOTE: DATA HHERO.KEVA_NEPTON_2019
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set HHERO.KEVA_NEPTON_2019 has 5 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+25
+26         data hhero.keva_Nepton_2021;
+27         	 infile datalines dlm=';' dsd missover;
+28         	 input
+29         numero	:$5.
+30         nimi	:$50.
+31         Tapahtumatyyppi	:$50.
+32         Kirjauspaiva	:$10.
+33         TV_AHETKI	:$20.
+34         TV_LHETKI	:$20.
+35         Tyoaika	:$10.
+36         ;
+37         datalines;
+41         ;
+42         run;
+NOTE: DATA HHERO.KEVA_NEPTON_2021
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: The data set HHERO.KEVA_NEPTON_2021 has 3 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+43
+44         data keva_Nepton(drop=Apva Akk Am Ah As Lpva Lkk Lvuosi Lm Lh Ls);
+45         set hhero.keva_Nepton_2019(in=d19) hhero.keva_Nepton_2021(in=d21);
+46
+47         if numero ne '';
+48         if TV_AHETKI ne '' or TV_LHETKI ne '';
+49
+50         attrib aineisto length=$10 label='mistä excelistä yhdistetty';
+51         if d19=1 then aineisto='N 2019';
+52         if d21=1 then aineisto='N 2021';
+53
+54         TV_pituusT=tranwrd(tyoaika, ",", ".")*1;
+55
+56
+57         *TV_AHETKI muotoa 7.1.2019 08:00;
+58         Apva = scan(TV_AHETKI, 1, '.');
+59         Akk = scan(TV_AHETKI, 2, '.');
+60         Avuosi =reverse(substr(strip(reverse(TV_AHETKI)), 7, 4));
+61         Am=reverse(substr(strip(reverse(TV_AHETKI)), 1, 2));
+62         Ah=reverse(substr(strip(reverse(TV_AHETKI)), 4, 2));
+63         As='00';
+64
+65         Lpva = scan(TV_LHETKI, 1, '.');
+66         Lkk = scan(TV_LHETKI, 2, '.');
+67         Lvuosi =reverse(substr(strip(reverse(TV_LHETKI)), 7, 4));
+68         Lm=reverse(substr(strip(reverse(TV_LHETKI)), 1, 2));
+69         Lh=reverse(substr(strip(reverse(TV_LHETKI)), 4, 2));
+70         Ls='00';
+71
+72         AHETKI_mm_yy=CATT(akk, "/", avuosi);
+73
+74         		AHETKI_PVM=mdy((akk*1),(apva*1),(avuosi*1));
+75         			format AHETKI_PVM ddmmyy10.;
+76         		TV_AKLO_TOT=HMS((Ah*1),(Am*1),(As*1));
+77         		format TV_AKLO_TOT time8.;
+78
+79         		LHETKI_PVM=mdy((lkk*1),(lpva*1),(lvuosi*1));
+80         			format LHETKI_PVM ddmmyy10.;
+81         		TV_LKLO_TOT=HMS((Lh*1),(Lm*1),(Ls*1));
+82         		format TV_LKLO_TOT time8.;
+83
+84         run;
+NOTE: DATA WORK.KEVA_NEPTON
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      74:19   74:27   74:36   76:20   76:27   76:34   79:19   79:27   79:36   81:20   81:27   81:34
+
+NOTE: There were 5 observations read from the data set HHERO.KEVA_NEPTON_2019.
+NOTE: There were 3 observations read from the data set HHERO.KEVA_NEPTON_2021.
+NOTE: The data set WORK.KEVA_NEPTON has 8 observations and 15 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+85
+86         proc sort data=keva_Nepton out=keva_Nepton_1 NODUPKEY;
+87         		by numero nimi Tapahtumatyyppi Kirjauspaiva TV_AHETKI TV_LHETKI Tyoaika aineisto TV_pituusT;
+88         	run;
+NOTE: PROC SORT data=WORK.KEVA_NEPTON
+
+NOTE: There were 8 observations read from the data set WORK.KEVA_NEPTON.
+NOTE: 1 observations with duplicate key values were deleted.
+NOTE: The data set WORK.KEVA_NEPTON_1 has 7 observations and 15 variables.
+NOTE: PROC SORT statement used.
+89
+90         data hhero.keva_Nepton;
+91         set keva_Nepton_1;
+92         run;
+NOTE: DATA HHERO.KEVA_NEPTON
+
+
+NOTE: There were 7 observations read from the data set WORK.KEVA_NEPTON_1.
+NOTE: The data set HHERO.KEVA_NEPTON has 7 observations and 15 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+93
+94         proc contents data=hhero.keva_Nepton varnum; run;
+NOTE: PROC CONTENTS data=HHERO.KEVA_NEPTON
+
+95         proc freq data=hhero.keva_Nepton; tables aineisto; run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+96         proc sort data=hhero.keva_Nepton out=leimaus; by AHETKI_PVM;
+97         proc freq data=leimaus order=data; tables AHETKI_mm_yy; run;
+NOTE: PROC SORT data=HHERO.KEVA_NEPTON
+
+NOTE: There were 7 observations read from the data set HHERO.KEVA_NEPTON.
+NOTE: The data set WORK.LEIMAUS has 7 observations and 15 variables.
+NOTE: PROC SORT statement used.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+98
+99         proc sql;
+100        	  CREATE TABLE Nepton_leimaukset_numero AS
+101        	  select Avuosi, count(distinct numero) as numero_N
+102        	  from hhero.keva_Nepton
+103        	  group by Avuosi
+104        	  order by Avuosi;
+105        	quit;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.NEPTON_LEIMAUKSET_NUMERO created, with 2 rows and 2 columns.
+NOTE: PROC SQL statement used.
+106        	proc print data=Nepton_leimaukset_numero noobs;
+107        	run;
+NOTE: PROC PRINT data=WORK.NEPTON_LEIMAUKSET_NUMERO
+
+
+NOTE: There were 2 observations read from the data set WORK.NEPTON_LEIMAUKSET_NUMERO.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+108
+109        proc means data=hhero.keva_Nepton maxdec=1 min p25 mean median p75 max std;
+110        title 'keva_Nepton';
+111        class Tapahtumatyyppi;
+112        var TV_pituusT;
+113        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.

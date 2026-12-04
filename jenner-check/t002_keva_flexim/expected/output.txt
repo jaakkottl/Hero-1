@@ -1,0 +1,125 @@
+                                                   The Jenner System                18:39 Friday, December 4, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        HHERO.KEVA_FLEXIM      Observations          5
+                          Member Type          DATA                   Variables             49
+                          Engine               PARQUET                Indexes               0
+                          Created              12/04/2026 18:39:37    Deleted Observations  0
+                          Last Modified        12/04/2026 18:39:37    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+                                       Filename           ././keva_flexim.parquet
+                                       Release Created    1.5.135
+                                       Host Created       LINUX
+                                       Inode Number       14913029
+                                       Access Permission  rw-r--r--
+                                       File Size (bytes)  37170
+
+
+                                               Variables in Creation Order
+
+                       #    Variable        Type    Len    Format       Label
+
+                       1    Nimi            Char     50
+                       2    Numero          Char      5
+                       3    Osasto          Char     50
+                       4    Jaos            Char     50
+                       5    Kustp           Char      3
+                       6    Toimisto        Char     50
+                       7    Vp              Char      2
+                       8    Pvm             Char     10
+                       9    Tunnus          Char      1
+                      10    Tyoaika         Char     10
+                      11    Saldo           Char     10
+                      12    Ylityo          Char     10
+                      13    Huomautus       Char      5
+                      14    Leimaukset1     Char     10
+                      15    Leimaukset2     Char     10
+                      16    Leimaukset3     Char     10
+                      17    Leimaukset4     Char     10
+                      18    Leimaukset5     Char     10
+                      19    Leimaukset6     Char     10
+                      20    Leimaukset7     Char     10
+                      21    Leimaukset8     Char     10
+                      22    Leimaukset9     Char     10
+                      23    Leimaukset10    Char     10
+                      24    Leimaukset11    Char     10
+                      25    Leimaukset12    Char     10
+                      26    Leimaukset13    Char     10
+                      27    Leimaukset14    Char     10
+                      28    Leimaukset15    Char     10
+                      29    Leimaukset16    Char     10
+                      30    Leimaukset17    Char     10
+                      31    Leimaukset18    Char     10
+                      32    Leimaukset19    Char     10
+                      33    Leimaukset20    Char     10
+                      34    Leimaukset21    Char     10
+                      35    Leimaukset22    Char     10
+                      36    Leimaukset23    Char     10
+                      37    Leimaukset24    Char     10
+                      38    Leimaukset25    Char     10
+                      39    Leimaukset26    Char     10
+                      40    Leimaukset27    Char     10
+                      41    Leimaukset28    Char     10
+                      42    Leimaukset29    Char     10
+                      43    Leimaukset30    Char     10
+                      44    Leimaukset31    Char     10
+                      45    aineisto        Char     10                 mistä excelistä yhdistetty
+                      46    TV_pituusT      Num       8                 Työvuoron pituus tunteina
+                      47    vuosi           Char     10
+                      48    Pvm_mm_yy       Char    200
+                      49    AHETKI_PVM      Num       8    DDMMYY10.
+
+                                                   The Jenner System                18:39 Friday, December 4, 2026     2
+
+                                                   The FREQ Procedure
+
+                                              mistä excelistä yhdistetty
+
+                                                                  Cumulative    Cumulative
+                             aineisto    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                             F 2017             3       60.00             3        60.00
+                             F 2019             2       40.00             5       100.00
+
+                                                                   Cumulative    Cumulative
+                             Pvm_mm_yy    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                             01/2019             2       40.00             2        40.00
+                             03/2017             3       60.00             5       100.00
+                                                   The Jenner System                18:39 Friday, December 4, 2026     3
+
+                                                            Numeroid_
+                                                   vuosi        N
+
+                                                   2017         2
+                                                   2019         2
+
+                                                 keva_Flexim 2017, 2019             18:39 Friday, December 4, 2026     4
+
+                                                  The MEANS Procedure
+
+                              Analysis Variable : TV_pituusT Työvuoron pituus tunteina
+
+               N
+     Tunnus  Obs       Minimum     25th Pctl          Mean        Median          Mode     75th Pctl       Maximum
+     -------------------------------------------------------------------------------------------------------------
+     A         3           7.8           7.8           7.9           8.0           8.0           8.0           8.0
+
+     B         2           6.5           6.5           7.0           7.0            .            7.5           7.5
+     -------------------------------------------------------------------------------------------------------------
+
+                                                  Tunnus       Std Dev
+                                                  --------------------
+                                                  A                0.1
+
+                                                  B                0.7
+                                                  --------------------
+
